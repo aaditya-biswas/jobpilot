@@ -1,0 +1,56 @@
+[build-system]
+requires = ["hatchling >= 1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "jobpilot"
+version = "0.1.0"
+dependencies = [
+    "openai>=1.40",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "sqlmodel>=0.0.21",
+    "apscheduler>=3.10,<4",    "pyyaml",
+    "typer",
+    "httpx",
+    "tenacity",
+    "numpy",
+    "pdfplumber",
+    "python-docx",
+    "jinja2",
+    "pypdf",
+    "streamlit",
+    "google-api-python-client",
+    "google-auth-oauthlib",
+    "google-auth-httplib2",
+    "beautifulsoup4",
+    "weasyprint",
+]
+requires-python = ">= 3.11"
+authors = [
+    { name = "Aaditya Biswas", email = "aadityabiswasdelhi@gmail.com" }
+]
+maintainers = [
+    { name = "Aaditya Biswas", email = "aadityabiswasdelhi@gmail.com" }
+]
+description = "Job Application and Resume Tailoring Assistant"
+readme = "README.md"
+license = "Apache-2.0"
+
+keywords = ["AI Job Assistant", "AI Resume Assistant"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development",
+
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+
+]
+
+[project.urls] # To be filled in later
+
+[project.scripts]
+jobpilot = "jobpilot.cli:app"  # To be filled as I make the modules 
