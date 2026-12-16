@@ -6,8 +6,7 @@ from pydantic  import BaseModel, ConfigDict, EmailStr, Field, NonNegativeInt, fi
 
 
 
-Currency = Literal["INR", "USD", "EUR", "GBP", "SGD"]   # your list
-
+Currency = Literal["INR", "USD", "EUR", "GBP", "SGD"]   
 
 def _clean(items : list[str]) -> list[str]:
     seen : set[str] = set()
@@ -26,10 +25,10 @@ class Money(BaseModel):
     model_config = ConfigDict(extra='forbid')
     amount: int = Field(gt=0)
     currency : Currency
-    
+
 class Settings(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    # TUurns unknown keys ito error
+    # Turns unknown keys into error
     roles : list[str] = []
     locations : list[str] = ["remote india"]
     experience_years : tuple[NonNegativeInt, NonNegativeInt] = (0, 3)
